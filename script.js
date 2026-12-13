@@ -125,3 +125,9 @@ function showToast(text) {
   window.clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2400);
 }
+// Tic Tac Toe Game Navigation
+document.querySelectorAll('[data-game="tictactoe"]').forEach(button => {
+  button.addEventListener('click', () => {
+    window.location.href = 'tic-tac-toe.html';
+  });
+});
