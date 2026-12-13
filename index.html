@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b14">
+  <meta name="description" content="Play free browser mini games at Mini Games Hub. Puzzle, memory, arcade and word games.">
+  <title>Mini Games Hub — Play. Challenge. Repeat.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Mini Games Hub home">
+      <span class="brand-mark">M<span>G</span></span>
+      <span class="brand-name">MINI GAMES <b>HUB</b></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a class="active" href="#games">Discover</a><a href="#categories">Categories</a><a href="#about">About</a>
+    </nav>
+    <a class="header-cta" href="#games">Play Games <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR NEXT PLAY BREAK STARTS HERE</div>
+        <h1>Small games.<br><span>Big fun.</span></h1>
+        <p>Jump into quick challenges, sharpen your skills and chase a new high score. No downloads. Just play.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#games">Explore games <span>→</span></a>
+          <div class="hero-note"><span class="note-icon">✦</span><span><b>Instant play</b><small>On mobile & desktop</small></span></div>
+        </div>
+        <div class="hero-stats"><div><b>04</b><span>GAME CATEGORIES</span></div><i></i><div><b>FREE</b><span>TO START PLAYING</span></div></div>
+      </div>
+      <div class="hero-art" aria-label="Decorative game cards">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="floating-card card-back">✦</div>
+        <div class="floating-card card-left"><span>♟</span><small>PUZZLE</small></div>
+        <div class="featured-tile">
+          <div class="tile-top"><span class="tile-pill">FEATURED</span><span>✧ ✧ ✧</span></div>
+          <div class="tile-emoji">🧠</div>
+          <div class="tile-title">MEMORY<br>MATCH</div>
+          <div class="tile-bottom"><span>TEST YOUR FOCUS</span><span class="tile-arrow">↗</span></div>
+        </div>
+        <div class="floating-card card-right"><span>⚡</span><small>ARCADE</small></div>
+        <div class="hero-spark spark-one">✦</div><div class="hero-spark spark-two">✧</div>
+      </div>
+    </section>
+
+    <section class="ticker" aria-label="Site highlights"><span>✦ QUICK CHALLENGES</span><i>•</i><span>PLAY ANYWHERE</span><i>•</i><span>✦ NO DOWNLOADS</span><i>•</i><span>NEW GAMES COMING SOON</span></section>
+
+    <section class="games-section" id="games">
+      <div class="section-heading">
+        <div><div class="eyebrow">PICK YOUR PLAY</div><h2>Explore <span>games</span></h2></div>
+        <div class="game-count"><span class="count-dot"></span> <b id="gameCount">4</b> games available</div>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search games..." aria-label="Search games"></label>
+        <div class="filters" id="filters">
+          <button class="filter active" data-category="all">All games</button>
+          <button class="filter" data-category="puzzle">Puzzle</button>
+          <button class="filter" data-category="memory">Memory</button>
+          <button class="filter" data-category="arcade">Arcade</button>
+          <button class="filter" data-category="word">Word</button>
+        </div>
+      </div>
+      <div class="games-grid" id="gamesGrid">
+        <article class="game-card" data-name="memory match" data-category="memory">
+          <div class="game-art art-purple"><span class="game-tag">POPULAR</span><div class="art-emoji">🧠</div><div class="art-decoration">✦</div></div>
+          <div class="game-info"><div><h3>Memory Match</h3><p>Find all matching pairs.</p></div><span class="game-type">MEMORY</span></div>
+          <button class="play-btn" data-game="memory">Play now <span>→</span></button>
+        </article>
+        <article class="game-card" data-name="number slide" data-category="puzzle">
+          <div class="game-art art-blue"><span class="game-tag soon">COMING SOON</span><div class="art-emoji">🔢</div><div class="art-decoration">＋</div></div>
+          <div class="game-info"><div><h3>Number Slide</h3><p>Put the numbers in order.</p></div><span class="game-type">PUZZLE</span></div>
+          <button class="play-btn preview-btn" data-game="soon">Game details <span>→</span></button>
+        </article>
+        <article class="game-card" data-name="word scramble" data-category="word">
+          <div class="game-art art-orange"><span class="game-tag soon">COMING SOON</span><div class="art-emoji">🔤</div><div class="art-decoration">?</div></div>
+          <div class="game-info"><div><h3>Word Scramble</h3><p>Unscramble the hidden word.</p></div><span class="game-type">WORD</span></div>
+          <button class="play-btn preview-btn" data-game="soon">Game details <span>→</span></button>
+        </article>
+        <article class="game-card" data-name="color rush" data-category="arcade">
+          <div class="game-art art-pink"><span class="game-tag soon">COMING SOON</span><div class="art-emoji">🎨</div><div class="art-decoration">✳</div></div>
+          <div class="game-info"><div><h3>Color Rush</h3><p>Match colors before time runs out.</p></div><span class="game-type">ARCADE</span></div>
+          <button class="play-btn preview-btn" data-game="soon">Game details <span>→</span></button>
+        </article>
+      </div>
+      <div class="empty-state" id="emptyState" hidden>No games found. Try another search.</div>
+    </section>
+
+    <section class="ad-slot" aria-label="Advertisement placeholder">
+      <div class="ad-icon">✧</div><div><b>Advertisement space</b><p>Ad placement can be added here after your website is approved by an ad network.</p></div><span class="ad-label">AD SPACE</span>
+    </section>
+
+    <section class="categories-section" id="categories">
+      <div class="section-heading"><div><div class="eyebrow">FIND YOUR STYLE</div><h2>Play your <span>way</span></h2></div></div>
+      <div class="category-grid">
+        <button class="category-card" data-pick="puzzle"><span class="category-icon">🧩</span><span><b>Puzzle</b><small>Think it through</small></span><span class="category-arrow">↗</span></button>
+        <button class="category-card" data-pick="memory"><span class="category-icon">🧠</span><span><b>Memory</b><small>Train your focus</small></span><span class="category-arrow">↗</span></button>
+        <button class="category-card" data-pick="arcade"><span class="category-icon">🕹️</span><span><b>Arcade</b><small>Fast-paced fun</small></span><span class="category-arrow">↗</span></button>
+        <button class="category-card" data-pick="word"><span class="category-icon">🔤</span><span><b>Word games</b><small>Play with language</small></span><span class="category-arrow">↗</span></button>
+      </div>
+    </section>
+
+    <section class="about-section" id="about"><div class="about-mark">MG</div><div><div class="eyebrow">WELCOME TO THE HUB</div><h2>Made for a <span>little fun break.</span></h2><p>Mini Games Hub is a growing collection of simple browser games. We’re building new challenges—one game at a time.</p></div></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">M<span>G</span></span><span class="brand-name">MINI GAMES <b>HUB</b></span></a><p>© <span id="year"></span> Mini Games Hub. Play fair. Have fun.</p><div><a href="mailto:hello@minigameshub.example">Contact</a><a href="#about">About</a><a href="#games">Games</a></div></footer>
+
+  <div class="modal" id="gameModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close="true"></div>
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Close game">×</button>
+      <div class="eyebrow">MINI GAMES HUB ORIGINAL</div>
+      <h2 id="modalTitle">Memory Match</h2>
+      <p class="modal-intro">Flip two cards. Find every matching pair!</p>
+      <div class="game-stats"><span>Moves <b id="moves">0</b></span><span>Pairs <b id="pairs">0 / 6</b></span><button id="restartGame">Restart ↻</button></div>
+      <div class="memory-board" id="memoryBoard" aria-label="Memory card board"></div>
+      <p class="game-message" id="gameMessage" aria-live="polite">Good luck! Find the matching pairs.</p>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
