@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tic Tac Toe | Mini Games Hub</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;
+  font-family:Arial,sans-serif;
+  background:#090b14;color:#fff;
+  display:flex;justify-content:center;
+  align-items:center;padding:20px;
+}
+.game{width:100%;max-width:420px;text-align:center}
+h1{font-size:32px;margin-bottom:8px}
+.sub{color:#9ba5bb;margin-bottom:25px}
+.score{
+ display:flex;justify-content:space-around;
+ background:#151a2b;padding:16px;
+ border-radius:15px;margin-bottom:20px;
+}
+.score div{font-size:14px;color:#aeb7cc}
+.score strong{display:block;font-size:26px;color:#fff;margin-top:6px}
+.turn{
+ background:#192238;padding:14px;
+ border-radius:12px;margin-bottom:18px;
+ color:#55d6ff;font-weight:bold;
+}
+.board{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:10px;margin-bottom:20px;
+}
+.cell{
+ aspect-ratio:1;background:#171d30;
+ border:1px solid #303c59;border-radius:15px;
+ color:#55d6ff;font-size:clamp(42px,13vw,65px);
+ font-weight:bold;cursor:pointer;
+}
+.cell.o{color:#ff75bb}
+.cell:disabled{cursor:default}
+button{touch-action:manipulation}
+.actions{display:flex;gap:10px}
+.actions button{
+ flex:1;padding:15px 8px;border:0;
+ border-radius:12px;font-weight:bold;
+ font-size:15px;cursor:pointer;
+}
+#restart{background:#5b65f5;color:white}
+#reset{background:#252d43;color:white}
+.status{min-height:24px;color:#b8c4dc;margin:15px 0}
+.back{display:inline-block;margin-top:22px;
+ color:#55d6ff;text-decoration:none}
+</style>
+</head>
+<body>
+<main class="game">
+<h1>⭕ Tic Tac Toe ❌</h1>
+<p class="sub">Challenge a friend!</p>
+
+<section class="score">
+ <div>PLAYER X<strong id="scoreX">0</strong></div>
+ <div>DRAWS<strong id="draws">0</strong></div>
+ <div>PLAYER O<strong id="scoreO">0</strong></div>
+</section>
+
+<div class="turn" id="turn">Player X's Turn</div>
+
+<div class="board" id="board">
+ <button class="cell" aria-label="Cell 1"></button>
+ <button class="cell" aria-label="Cell 2"></button>
+ <button class="cell" aria-label="Cell 3"></button>
+ <button class="cell" aria-label="Cell 4"></button>
+ <button class="cell" aria-label="Cell 5"></button>
+ <button class="cell" aria-label="Cell 6"></button>
+ <button class="cell" aria-label="Cell 7"></button>
+ <button class="cell" aria-label="Cell 8"></button>
+ <button class="cell" aria-label="Cell 9"></button>
+</div>
+
+<div class="status" id="status">Make your first move!</div>
+
+<div class="actions">
+ <button id="restart">↻ New Game</button>
+ <button id="reset">Reset Score</button>
+</div>
+
+<a class="back" href="index.html">← Back to Games Hub</a>
+</main>
+
+<script>
+const cells=[...document.querySelectorAll('.cell')];
+const turn=document.getElementById('turn');
+const statusText=document.getElementById('status');
+const scoreX=document.getElementById('scoreX');
+const scoreO=document.getElementById('scoreO');
+const draws=document.getElementById('draws');
+
+const wins=[
+ [0,1,2],[3,4,5],[6,7,8],
+ [0,3,6],[1,4,7],[2,5,8],
+ [0,4,8],[2,4,6]
+];
+
+let current='X';
+let active=true;
+let scores={X:0,O:0,D:0};
+
+function checkWinner(){
+ return wins.find(line=>
+  line.every(i=>cells[i].textContent===current)
+ );
+}
+
+function play(index){
+ const cell=cells[index];
+ if(!active || cell.textContent!=='')return;
+
+ cell.textContent=current;
+ cell.classList.add(current.toLowerCase());
+ cell.disabled=true;
+
+ const winningLine=checkWinner();
+
+ if(winningLine){
+  active=false;
+  scores[current]++;
+  updateScore();
+  winningLine.forEach(i=>cells[i].style.background='#263b55');
+  turn.textContent='🎉 Player '+current+' Wins!';
+  statusText.textContent='Congratulations!';
+  return;
+ }
+
+ if(cells.every(c=>c.textContent!=='')){
+  active=false;
+  scores.D++;
+  updateScore();
+  turn.textContent="It's a Draw!";
+  statusText.textContent='Great game! Try again.';
+  return;
+ }
+
+ current=current==='X'?'O':'X';
+ turn.textContent="Player "+current+"'s Turn";
+}
+
+function updateScore(){
+ scoreX.textContent=scores.X;
+ scoreO.textContent=scores.O;
+ draws.textContent=scores.D;
+}
+
+function newGame(){
+ current='X';
+ active=true;
+ cells.forEach(cell=>{
+  cell.textContent='';
+  cell.disabled=false;
+  cell.className='cell';
+  cell.style.background='';
+ });
+ turn.textContent="Player X's Turn";
+ statusText.textContent='Make your first move!';
+}
+
+cells.forEach((cell,index)=>{
+ cell.addEventListener('click',()=>play(index));
+});
+
+document.getElementById('restart')
+ .addEventListener('click',newGame);
+
+document.getElementById('reset')
+ .addEventListener('click',()=>{
+  scores={X:0,O:0,D:0};
+  updateScore();
+  newGame();
+ });
+</script>
+</body>
+</html>
