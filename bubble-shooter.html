@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bubble Shooter - Mini Games Hub</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101827;color:white;
+ font-family:Arial;text-align:center;
+}
+h2{color:#60a5fa}
+canvas{
+ background:#17243a;
+ border:2px solid #60a5fa;
+ border-radius:14px;
+ width:min(94vw,400px);
+ height:auto;
+ touch-action:manipulation;
+}
+button{
+ padding:12px 25px;background:#2563eb;
+ color:white;border:0;border-radius:9px;
+ font-size:17px;margin:10px;
+}
+</style>
+</head>
+<body>
+<h2>🫧 Bubble Shooter</h2>
+<p>Match 3 or more bubbles to score!</p>
+<canvas id="game" width="400" height="550"></canvas>
+<br>
+<button onclick="restart()">Restart Game</button>
+<p id="score">Score: 0</p>
+<script>
+const c=document.getElementById("game");
+const ctx=c.getContext("2d");
+const colors=["#ef4444","#3b82f6","#22c55e","#eab308","#a855f7"];
+const R=17;
+let bubbles=[],score=0,shots=0;
+let current=0,aim=200;
+function setup(){
+ bubbles=[];
+ for(let r=0;r<7;r++){
+  for(let col=0;col<11;col++){
+   bubbles.push({
+    x:col*34+34+(r%2)*17,
+    y:r*30+35,
+    color:colors[Math.floor(Math.random()*5)]
+   });
+  }
+ }
+ current=Math.floor(Math.random()*5);
+ score=0;shots=0;
+ draw();
+}
+function draw(){
+ ctx.clearRect(0,0,400,550);
+ bubbles.forEach(b=>{
+  ctx.beginPath();
+  ctx.arc(b.x,b.y,R,0,Math.PI*2);
+  ctx.fillStyle=b.color;
+  ctx.fill();
+  ctx.strokeStyle="#ffffff55";
+  ctx.lineWidth=2;ctx.stroke();
+ });
+ ctx.beginPath();
+ ctx.moveTo(200,520);
+ ctx.lineTo(aim,450);
+ ctx.strokeStyle="white";ctx.stroke();
+ ctx.beginPath();
+ ctx.arc(200,520,R,0,Math.PI*2);
+ ctx.fillStyle=colors[current];ctx.fill();
+ ctx.fillStyle="white";
+ ctx.font="16px Arial";
+ ctx.fillText("Aim and tap to shoot",125,545);
+}
+function shoot(x,y){
+ let dx=x-200,dy=y-520;
+ let len=Math.sqrt(dx*dx+dy*dy);
+ if(!len)return;
+ let vx=dx/len,vy=dy/len;
+ let bx=200,by=520;
+ let hit=null;
+ for(let i=0;i<220;i++){
+  bx+=vx*4;by+=vy*4;
+  if(bx<R||bx>400-R){vx=-vx;bx+=vx*4;}
+  if(by<R)break;
+  hit=bubbles.find(b=>Math.hypot(b.x-bx,b.y-by)<R*2-2);
+  if(hit)break;
+ }
+ let placed={x:Math.max(R,Math.min(400-R,bx)),
+ y:Math.max(R,by),color:colors[current]};
+ bubbles.push(placed);
+ let group=[placed],seen=new Set([placed]);
+ for(let i=0;i<group.length;i++){
+  bubbles.forEach(b=>{
+   if(!seen.has(b)&&b.color===placed.color&&
+    Math.hypot(b.x-group[i].x,b.y-group[i].y)<R*2+5){
+    seen.add(b);group.push(b);
+   }
+  });
+ }
+ if(group.length>=3){
+  bubbles=bubbles.filter(b=>!seen.has(b));
+  score+=group.length*10;
+ }
+ shots++;
+ current=Math.floor(Math.random()*5);
+ document.getElementById("score").textContent="Score: "+score;
+ if(bubbles.some(b=>b.y>470)){
+  setTimeout(()=>alert("Game Over! Score: "+score),100);
+ }
+ draw();
+}
+c.addEventListener("pointerdown",e=>{
+ let rect=c.getBoundingClientRect();
+ let x=(e.clientX-rect.left)*400/rect.width;
+ let y=(e.clientY-rect.top)*550/rect.height;
+ aim=x;shoot(x,y);
+});
+function restart(){setup()}
+setup();
+</script>
+</body>
+</html>
