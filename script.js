@@ -109,10 +109,16 @@ function closeGame() {
 }
 document.querySelectorAll('.play-btn').forEach(button => {
   button.addEventListener('click', () => {
-    if (button.dataset.game === 'memory') openGame();
-    else showToast('This game is coming soon. Stay tuned!');
+    if (button.dataset.game === 'memory') {
+      openGame();
+    } else if (button.dataset.game === 'bubble-shooter') {
+      window.location.href = 'bubble-shooter.html';
+    } else {
+      showToast('This game is coming soon. Stay tuned!');
+    }
   });
 });
+
 document.getElementById('restartGame').addEventListener('click', startGame);
 document.getElementById('closeModal').addEventListener('click', closeGame);
 modal.addEventListener('click', event => { if (event.target.dataset.close) closeGame(); });
