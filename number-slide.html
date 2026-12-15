@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number Slide - Mini Games Hub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding-bottom:30px;background:#101827;color:white;font-family:Arial;text-align:center}
+h2{color:#60a5fa;margin:14px 0 4px}
+p{margin:6px 0}
+button{padding:12px 22px;background:#2563eb;color:white;border:0;border-radius:9px;font-size:17px;margin:6px 4px}
+.size button{padding:9px 18px;font-size:15px;background:#1e3a8a}
+.size button.on{background:#f59e0b;color:#101827;font-weight:bold}
+#wrap{position:relative;width:min(94vw,400px);margin:10px auto}
+#board{
+ position:relative;width:100%;aspect-ratio:1;
+ background:radial-gradient(ellipse at 50% 20%,#24395f 0%,#17243a 60%,#0f182a 100%);
+ border:2px solid #60a5fa;border-radius:14px;
+}
+.tile{position:absolute;padding:3px;transition:left .14s ease,top .14s ease;cursor:pointer;touch-action:manipulation}
+.tile span{
+ display:flex;align-items:center;justify-content:center;width:100%;height:100%;
+ border-radius:12px;font-weight:bold;color:white;
+ font-size:calc(min(94vw,400px)/var(--n)*.42);
+ text-shadow:0 2px 3px rgba(0,0,0,.35);
+ background:linear-gradient(145deg,hsl(var(--h) 80% 62%),hsl(var(--h) 75% 42%));
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 3px 0 hsl(var(--h) 75% 28%);
+ user-select:none;
+}
+#win{
+ position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
+ background:#101827e6;border-radius:12px;
+}
+#win.show{display:flex}
+#win h3{font-size:28px;margin:0 0 8px}
+#stat{font-size:18px;font-weight:bold}
+#best{color:#94a3b8;font-size:14px}
+</style>
+</head>
+<body>
+<h2>🔢 Number Slide</h2>
+<p>Slide the tiles into order: 1, 2, 3 ...</p>
+<div class="size" id="sizes"></div>
+<div id="wrap">
+ <div id="board"></div>
+ <div id="win"><h3>Solved! 🎉</h3><p id="res"></p><button onclick="newGame()">Play again</button></div>
+</div>
+<p id="stat"></p>
+<p id="best"></p>
+<button onclick="newGame()">New Game</button>
+<script>
+const board=document.getElementById("board");
+let n=4,a=[],moves=0,sec=0,timer=null,done=false,els={};
+
+function best(){try{return +localStorage.getItem("nsBest"+n)||0}catch(e){return 0}}
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+
+function sizes(){
+ const d=document.getElementById("sizes");d.innerHTML="";
+ [3,4,5].forEach(v=>{
+  const b=document.createElement("button");
+  b.textContent=v+"x"+v;if(v===n)b.className="on";
+  b.onclick=()=>{n=v;newGame()};
+  d.appendChild(b);
+ });
+}
+function newGame(){
+ clearInterval(timer);timer=null;moves=0;sec=0;done=false;
+ document.getElementById("win").classList.remove("show");
+ board.style.setProperty("--n",n);
+ board.innerHTML="";els={};
+ // start solved, then shuffle with random legal moves (always solvable)
+ a=[];for(let i=1;i<n*n;i++)a.push(i);a.push(0);
+ let b=n*n-1,prev=-1;
+ for(let s=0;s<n*n*60;s++){
+  const opts=[];
+  if(b%n>0)opts.push(b-1);
+  if(b%n<n-1)opts.push(b+1);
+  if(b>=n)opts.push(b-n);
+  if(b<n*n-n)opts.push(b+n);
+  const o=opts.filter(x=>x!==prev),p=o[Math.floor(Math.random()*o.length)];
+  a[b]=a[p];a[p]=0;prev=b;b=p;
+ }
+ if(solved())return newGame();
+ for(let v=1;v<n*n;v++){
+  const t=document.createElement("div");
+  t.className="tile";
+  t.style.width=t.style.height=100/n+"%";
+  t.style.setProperty("--h",Math.round(v/(n*n)*300+190)%360);
+  t.style.setProperty("--n",n);
+  t.innerHTML="<span>"+v+"</span>";
+  t.onpointerdown=()=>move(a.indexOf(v));
+  board.appendChild(t);els[v]=t;
+ }
+ sizes();render();
+}
+function render(){
+ for(const v in els){
+  const i=a.indexOf(+v);
+  els[v].style.left=(i%n)*100/n+"%";
+  els[v].style.top=Math.floor(i/n)*100/n+"%";
+ }
+ document.getElementById("stat").textContent="Moves "+moves+"  •  Time "+fmt(sec);
+ const bs=best();
+ document.getElementById("best").textContent=bs?"Best ("+n+"x"+n+"): "+bs+" moves":"";
+}
+function solved(){
+ for(let k=0;k<n*n-1;k++)if(a[k]!==k+1)return false;
+ return true;
+}
+function move(i){
+ if(done)return;
+ const b=a.indexOf(0);
+ const sameRow=Math.floor(i/n)===Math.floor(b/n),sameCol=i%n===b%n;
+ if(i===b||(!sameRow&&!sameCol))return;
+ const step=sameRow?(i<b?1:-1):(i<b?n:-n);
+ let p=b;
+ while(p!==i){a[p]=a[p-step];p-=step}
+ a[i]=0;
+ moves++;
+ if(!timer)timer=setInterval(()=>{sec++;render()},1000);
+ render();
+ if(solved())win();
+}
+function win(){
+ done=true;clearInterval(timer);timer=null;
+ const old=best();
+ let txt="Moves: "+moves+"  •  Time: "+fmt(sec);
+ if(!old||moves<old){
+  try{localStorage.setItem("nsBest"+n,moves)}catch(e){}
+  txt+="\nNew best! ⭐";
+ }
+ document.getElementById("res").innerText=txt;
+ document.getElementById("res").style.whiteSpace="pre-line";
+ render();
+ setTimeout(()=>document.getElementById("win").classList.add("show"),350);
+}
+newGame();
+</script>
+</body>
+</html>
