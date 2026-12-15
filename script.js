@@ -132,8 +132,21 @@ function showToast(text) {
   toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2400);
 }
 // Tic Tac Toe Game Navigation
-document.querySelectorAll('[data-game="tictactoe"]').forEach(button => {
+const gamePages = {
+  'bubble-shooter': 'bubble-shooter.html',
+  'tictactoe': 'tic-tac-toe.html',
+  'number-slide': 'number-slide.html'
+};
+
+document.querySelectorAll('.play-btn').forEach(button => {
   button.addEventListener('click', () => {
-    window.location.href = 'tic-tac-toe.html';
+    const game = button.dataset.game;
+    if (game === 'memory') {
+      openGame();
+    } else if (gamePages[game]) {
+      window.location.href = gamePages[game];
+    } else {
+      showToast('This game is coming soon. Stay tuned!');
+    }
   });
 });
